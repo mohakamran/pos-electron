@@ -8,15 +8,21 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    name: ${{ matrix.os }}
+  build:
+    name: ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        include:
+          - { name: macOS, os: macos-latest, dist: "dist:mac" }
+          - { name: Windows, os: windows-latest, dist: "dist:win" }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,32 +35,16 @@ jobs:
       - run: npm run test:e2e
         env:
           POS_E2E_SHOTS: screenshots
+      - run: npm run ${{ matrix.dist }}
+      - run: npm run test:packaged
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-${{ matrix.os }}
+          name: screenshots-${{ matrix.name }}
           path: screenshots
-
-  package:
-    needs: test
-    strategy:
-      matrix:
-        include:
-          - { os: macos-latest, script: "dist:mac" }
-          - { os: windows-latest, script: "dist:win" }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run ${{ matrix.script }} -- --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: installers-${{ matrix.os }}
+          name: installers-${{ matrix.name }}
           path: |
             release/*.dmg
             release/*.zip

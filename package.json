@@ -39,7 +39,8 @@
     "test:e2e": "npm run build && node --test test/e2e/register.e2e.mjs",
     "dist:release": "npm run build && electron-builder --config electron-builder.release.yml --mac --arm64",
     "dist:mac": "npm run build && electron-builder --mac --arm64 -c.mac.identity=-",
-    "dist:win": "npm run build && electron-builder --win --x64 --arm64"
+    "dist:win": "npm run build && electron-builder --win --x64 --arm64",
+    "test:packaged": "node --test test/e2e/packaged.e2e.mjs"
   },
   "homepage": "https://github.com/mohakamran/pos-electron",
   "repository": {
