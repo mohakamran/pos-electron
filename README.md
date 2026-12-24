@@ -24,6 +24,12 @@ Scan or type an item, take cash, card or QR in any combination, and hand over th
 | **Sales and refunds** | **Inventory** |
 | ![Sales](docs/images/sales.png) | ![Inventory](docs/images/inventory.png) |
 
+## Download
+
+Get the latest version from the [releases page](https://github.com/mohakamran/pos-electron/releases/latest): a `.dmg` for Macs with Apple silicon, or an `.exe` for Windows (`x64` suits most PCs).
+
+The builds are not signed with a paid certificate, so macOS and Windows warn you the first time. The release notes explain how to open the app.
+
 ## Signing in
 
 The app creates two demo users the first time it starts. The same PINs work in the installed builds and in development.
@@ -37,7 +43,7 @@ Open a shift from the checkout screen before the first sale. Five wrong PINs loc
 
 These PINs are public. Change them in [`src/db/seed.mjs`](src/db/seed.mjs) before the first launch if you plan to use this for real.
 
-## Getting started
+## Running from source
 
 You need [Node.js](https://nodejs.org) 22 or later. Nothing has to be compiled.
 
