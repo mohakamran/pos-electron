@@ -1,0 +1,37 @@
+# Copies installers that CI already built and tested onto a draft release.
+# Run it by hand with the CI run's ID and the release tag.
+name: Attach installers to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: CI run that built the installers
+        required: true
+      tag:
+        description: Release tag, for example v0.1.0
+        required: true
+      artifact:
+        description: Which installers to copy
+        type: choice
+        options: [installers-Windows, installers-macOS]
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      TAG: ${{ inputs.tag }}
+      ARTIFACT: ${{ inputs.artifact }}
+    steps:
+      - run: gh run download "$RUN_ID" --name "$ARTIFACT" --dir installers
+      - run: sha256sum installers/*
+      - run: gh release upload "$TAG" installers/* --clobber
