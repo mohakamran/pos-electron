@@ -1,0 +1,6 @@
+# Needs a "Developer ID Application" certificate in the keychain and Apple
+# notarization credentials in the environment. See README.
+extends: ./electron-builder.yml
+mac:
+  hardenedRuntime: true
+  notarize: true

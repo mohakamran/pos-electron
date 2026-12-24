@@ -1,0 +1,54 @@
+{
+  "name": "konbini-pos",
+  "productName": "Konbini POS",
+  "version": "0.1.0",
+  "description": "Convenience-store point of sale for macOS and Windows, built with Electron, React and SQLite",
+  "author": "Muhammad Kamran",
+  "private": true,
+  "type": "module",
+  "main": "src/main/index.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electron/fuses": "2.1.3",
+    "@eslint/js": "10.0.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build --config vite.preload.config.mjs && vite build",
+    "start": "npm run build && electron .",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run lint && npm test",
+    "test:e2e": "npm run build && node --test test/e2e/register.e2e.mjs",
+    "dist:release": "npm run build && electron-builder --config electron-builder.release.yml --mac --arm64",
+    "dist:mac": "npm run build && electron-builder --mac --arm64 -c.mac.identity=-",
+    "dist:win": "npm run build && electron-builder --win --x64 --arm64"
+  },
+  "homepage": "https://github.com/mohakamran/pos-electron",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohakamran/pos-electron.git"
+  },
+  "keywords": [
+    "pos",
+    "electron",
+    "sqlite"
+  ]
+}

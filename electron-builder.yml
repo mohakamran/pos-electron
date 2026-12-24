@@ -1,0 +1,64 @@
+appId: com.example.konbini-pos
+productName: Konbini POS
+artifactName: Konbini-POS-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - package.json
+  - dist/**
+  - src/main/**
+  - src/db/**
+  - src/shared/**
+  # Each package ships only its own N-API prebuild, without the SQLite sources.
+  - "!node_modules/better-sqlite3/{deps,src,binding.gyp}"
+  - "!node_modules/better-sqlite3/prebuilds/*"
+  - node_modules/better-sqlite3/prebuilds/${platform}-${arch}.node
+  # Headers for compiling addons; nothing here is compiled.
+  - "!node_modules/node-addon-api/**"
+asar: true
+asarUnpack:
+  - "**/*.node"
+# The N-API prebuild is ABI-stable, so no node-gyp rebuild against Electron.
+npmRebuild: false
+# No auto-update feed.
+publish: null
+
+mac:
+  category: public.app-category.business
+  icon: build/icon.icns
+  target:
+    - { target: dmg, arch: arm64 }
+    - { target: zip, arch: arm64 }
+  # `npm run dist` passes identity "-" (ad-hoc), the minimum Apple Silicon runs.
+  # `npm run dist:release` finds the Developer ID certificate in the keychain and
+  # turns on the hardened runtime and notarization.
+  hardenedRuntime: false
+  notarize: false
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.inherit.plist
+
+win:
+  icon: build/icon.ico
+  target:
+    - { target: nsis, arch: x64 }
+    - { target: nsis, arch: arm64 }
+
+# Per-user install, so no administrator prompt.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  buildUniversalInstaller: false
+  # Sales data lives in the profile folder and must survive an uninstall.
+  deleteAppDataOnUninstall: false
+
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
