@@ -58,7 +58,7 @@ npm start
 | `npm run dist:win` | Installers for Windows x64 and arm64 |
 | `npm run dist:release` | Signed and notarized macOS build |
 
-Packages are written to `release/`.
+Packages are written to `release/`. Every push is also tested and packaged on macOS and Windows by [GitHub Actions](https://github.com/mohakamran/pos-electron/actions), and the installers are attached to each run.
 
 ## Tech stack
 

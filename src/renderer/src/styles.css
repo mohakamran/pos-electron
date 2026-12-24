@@ -39,6 +39,9 @@ input.num, td.num { font-family: var(--mono); }
 .error { color: var(--danger); }
 .low { color: var(--warn); background: var(--warn-tint); border-radius: 4px; padding: 1px 5px; }
 
+/* macOS already draws slim overlay scrollbars. */
+[data-platform="win32"] * { scrollbar-width: thin; scrollbar-color: #b4c3c1 transparent; }
+
 /* The window has no title bar, so header strips double as the drag handle. */
 .drag { -webkit-app-region: drag; }
 .drag button, .drag input, .drag .segmented, .drag .scan { -webkit-app-region: no-drag; }
